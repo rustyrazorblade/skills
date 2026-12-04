@@ -22,6 +22,7 @@ Skills and agents, unlike files, are addressable by name from anywhere. That is 
 | `kotlin-dev` | Kotlin developer. Reads the bundled Kotlin style guide, works test-first, and never writes `!!`. Loads the house stack only when the build declares it. |
 | `gradle-expert` | Gradle expert. Runs builds and tests, interprets results, and owns the build files and the version catalog. Never writes application or test code. |
 | `java-dev` | Java developer. Works test-first. Built for OSS contributions: it bundles no style guide, and the project's own conventions override every default it carries. |
+| `bug-fixer` | Backlog bug-fix coordinator.  It takes open bugs highest priority first.  A planner writes a fix plan, and a fresh review panel reviews it until one round finds no issues.  Only then does a developer agent implement the plan.  It follows the repo's own PR, approval, and merge workflow, and it merges only when that workflow allows it.  Run it as the main thread:  `claude --agent dev-skills:bug-fixer`. |
 
 Every language follows one boundary: the developer agent owns the code, the build agent owns the
 build definition. The developer agent runs its own tests, because delegating a routine test run
@@ -29,8 +30,7 @@ would cost an agent round trip per cycle. It hands off only when the failure is 
 the code. `rust-dev` pairs with `cargo`; `kotlin-dev` and `java-dev` both pair with
 `gradle-expert`.
 
-Each agent is self-contained. None of them calls an agent this plugin does not ship, so they all
-resolve in any repo where the plugin is installed.
+Each agent is self-contained.  None of them calls an agent that this plugin does not ship, other than the built-in `general-purpose` type.  So they all resolve in any repo where the plugin is installed.
 
 ## Skills
 
@@ -60,7 +60,7 @@ over `file://`.
 | File | Read by |
 |------|---------|
 | `references/refactoring-discipline.md` | The `refactor` skill. Every language agent reaches it by invoking that skill for behavior-preserving work. |
-| `references/test-strategy.md` | `rust-dev`, `kotlin-dev`, and `java-dev`, before the first test of a change. A copy also ships in `spec-flow`. |
+| `references/test-strategy.md` | `rust-dev`, `kotlin-dev`, and `java-dev`, before the first test of a change.  The `bug-fixer` planner, before it writes the plan's **Tests** section.  A copy also ships in `spec-flow`. |
 | `references/prose-style.md` | `prose-review`, as the fallback when a repo has no copy of its own. |
 | `references/rust/style-guide.md` | `rust-dev`, on every task. |
 | `references/rust/nextest.md` | `cargo`. |

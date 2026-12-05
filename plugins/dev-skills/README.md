@@ -22,6 +22,7 @@ Skills and agents, unlike files, are addressable by name from anywhere. That is 
 | `kotlin-dev` | Kotlin developer. Reads the bundled Kotlin style guide, works test-first, and never writes `!!`. Loads the house stack only when the build declares it. |
 | `gradle-expert` | Gradle expert. Runs builds and tests, interprets results, and owns the build files and the version catalog. Never writes application or test code. |
 | `java-dev` | Java developer. Works test-first. Built for OSS contributions: it bundles no style guide, and the project's own conventions override every default it carries. |
+| `bug-fixer` | Backlog bug-fix coordinator.  It takes open bugs highest priority first.  A subagent writes a fix plan, and fresh subagents review it until one round finds no issues; after three rounds with findings, it zooms out for a higher-level problem.  Only then does a subagent implement the plan.  It works inside the project's existing workflow and agents, and it merges only when that workflow allows it.  Run it as the main thread:  `claude --agent dev-skills:bug-fixer`. |
 
 Every language follows one boundary: the developer agent owns the code, the build agent owns the
 build definition. The developer agent runs its own tests, because delegating a routine test run

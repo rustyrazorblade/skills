@@ -81,11 +81,7 @@ Spawn a developer with the approved plan.  Tell it to implement the plan and not
 
 Then spawn a fresh verifier.  It checks that the branch matches the plan, that the regression test fails without the fix, and that the required checks pass.  Handle a gap with the rule above.
 
-## 5. Pull request
-
-Open the PR by the project's workflow.  Link the issue, and summarize the plan.  For a bug that already has a PR, update it, and reply to each comment that you handled.
-
-Do not wait on a PR that needs a human; go back to step 1.
+When the verifier finds no gap, continue by the project's workflow, then go back to step 1.
 
 ## Never
 

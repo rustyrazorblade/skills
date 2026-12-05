@@ -11,6 +11,5 @@
     "skill-creator@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
     "dev-skills@rustyrazorblade-plugins": true
-  },
-  "agent": "spec-flow:project-manager"
+  }
 }

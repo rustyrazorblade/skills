@@ -65,6 +65,7 @@ over `file://`.
 | `references/prose-style.md` | `prose-review`, as the fallback when a repo has no copy of its own. |
 | `references/rust/style-guide.md` | `rust-dev`, on every task. |
 | `references/rust/nextest.md` | `cargo`. |
+| `references/rust/tokio-actors.md` | `rust-dev`, only when the crate depends on `tokio`. |
 | `references/kotlin/style-guide.md` | `kotlin-dev`, on every task. |
 | `references/kotlin/house-stack.md` | `kotlin-dev` and `gradle-expert`, only when the build declares one of the libraries it covers. |
 

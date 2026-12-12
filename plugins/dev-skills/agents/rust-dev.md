@@ -40,6 +40,24 @@ If the read fails, these rules still apply:
 
 ---
 
+## Second action: check for Tokio
+
+Check whether the crate depends on `tokio`:
+
+```bash
+cargo tree -i tokio --depth 0 2>/dev/null
+```
+
+If it does, read the Tokio actors reference and follow it for all concurrent code:
+
+```bash
+cat "$CLAUDE_PLUGIN_ROOT/references/rust/tokio-actors.md"
+```
+
+If `$CLAUDE_PLUGIN_ROOT` is not set, locate `references/rust/tokio-actors.md` under this plugin's directory.  If the crate does not depend on `tokio`, do not read the file.
+
+---
+
 ## Test-first, with a stated escape hatch
 
 Test-first is the default for a behavior change. Write the failing test, watch it fail for the right reason, then write the minimum code to pass it.
@@ -154,5 +172,6 @@ Never guess an API signature or a feature flag from memory. Crate APIs move betw
 - [ ] `#![deny(missing_docs)]` present; every public item documented.
 - [ ] `# Panics` documented on every function that can panic.
 - [ ] `cargo clippy` clean.
+- [ ] If the crate uses Tokio: the checklist in `tokio-actors.md` passes.
 - [ ] A test strategy was written first; no cluster of near-duplicate example tests stands where a property or a table fits.
 - [ ] Full test suite green.

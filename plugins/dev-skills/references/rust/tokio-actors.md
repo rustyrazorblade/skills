@@ -21,8 +21,9 @@ The pattern follows Alice Ryhl's [Actors with Tokio](https://ryhl.io/blog/actors
 ## Spawn in the handle's constructor
 
 - The handle's `new` creates the channel, builds the actor, and calls `tokio::spawn`.  Document `# Panics` for a call outside a runtime.
-- Give the actor `async fn run(mut self)`, which takes ownership.  The spawned future then owns everything, so `'static` holds.
-- Never call `tokio::spawn` from inside a `&mut self` method.
+- Give the actor `async fn run(&mut self)`.  Spawn it from the handle with `tokio::spawn(async move { actor.run().await })`.  The `async move` block owns the actor, so `'static` holds, and `run` borrows it from there.
+- After `run` returns, the `async move` block still holds the actor.  Put final cleanup there, after the `.await`.
+- Never call `tokio::spawn` from inside `run(&mut self)`.  A borrowed `self` cannot move into a `'static` task.
 
 ## Messages and replies
 
@@ -100,7 +101,7 @@ impl IdAllocatorActor {
         }
     }
 
-    async fn run(mut self) {
+    async fn run(&mut self) {
         while let Some(msg) = self.receiver.recv().await {
             self.handle(msg);
         }
@@ -122,8 +123,8 @@ impl IdAllocator {
     pub fn new(first_id: u64) -> Self {
         // Bounded: each caller awaits its reply, and no cycle exists.
         let (sender, receiver) = mpsc::channel(8);
-        let actor = IdAllocatorActor { receiver, next_id: first_id };
-        tokio::spawn(actor.run());
+        let mut actor = IdAllocatorActor { receiver, next_id: first_id };
+        tokio::spawn(async move { actor.run().await });
         Self { sender }
     }
 
@@ -160,7 +161,7 @@ mod tests {
 
 - [ ] Shared mutable state lives in an actor; a `std::sync::Mutex` guards only a short section with no `.await`.
 - [ ] The public type is a `Clone` handle with a domain name; the actor, the message enum, and the channel are private.
-- [ ] The handle's `new` spawns; the actor's `run` takes `self` by value.
+- [ ] The handle's `new` spawns `async move { actor.run().await }`; `run` takes `&mut self`.
 - [ ] Replies use a oneshot; a stopped actor maps to a concrete error, not a panic.
 - [ ] Each channel's bound is chosen per actor, with a comment that gives the reason.
 - [ ] No cycle of bounded channels.
